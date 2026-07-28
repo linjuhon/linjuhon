@@ -2,10 +2,6 @@
 
 I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, and evidence-backed systems.
 
-![Portfolio overview](assets/profile-demo.gif)
-
-Watch the full overview → [https://youtu.be/365BIJuj81Q](https://youtu.be/365BIJuj81Q)
-
 ## 中文簡介
 
 AI 工作流與系統整合工程師。擅長在 AI 輔助開發環境中進行系統診斷、多代理協調、驗證設計與產品工作流整合。
