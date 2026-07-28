@@ -72,6 +72,10 @@ Problem framing
 
 ---
 
+## References
+
+Both flagship projects include curated academic references in their documentation — see [b9128-reconstruction/docs/REFERENCES.md](https://github.com/linjuhon/b9128-reconstruction/blob/master/docs/REFERENCES.md) and [video20-ai-workbench/docs/REFERENCES.md](https://github.com/linjuhon/video20-ai-workbench/blob/main/docs/REFERENCES.md).
+
 ## Contact
 
 - Email: xup65k6cjo22@gmail.com
