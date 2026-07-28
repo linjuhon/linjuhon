@@ -1,50 +1,30 @@
-# AI-Native Systems & Workflow Builder
+# AI Workflow & Systems Integration Engineer
 
-I use AI agents to turn ambiguous, multi-layered technical problems into working, testable, and documented systems. My primary contribution is problem framing, task decomposition, multi-agent direction, system-level diagnosis, validation design, and final integration.
+I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, and evidence-backed systems.
 
----
+![Portfolio overview](assets/profile-demo.gif)
 
-## Flagship Engineering Project
+Watch the full overview → [https://youtu.be/365BIJuj81Q](https://youtu.be/365BIJuj81Q)
 
-### b9128 — AI-Native llama.cpp Reconstruction and Acceleration
+## 中文簡介
 
-A complete reconstruction of a 12-feature historical llama.cpp fork, including CUDA SM120 execution, quality comparison, memory measurements, throughput observations, long-context workloads, and an evidence archive.
+AI 工作流與系統整合工程師。擅長在 AI 輔助開發環境中進行系統診斷、多代理協調、驗證設計與產品工作流整合。
 
-**My role:**
-- Defined and protected the reconstruction objective
-- Directed multiple AI agents through source archaeology and integration
-- Interpreted failures and selected recovery directions
-- Designed validation layers and organized the final evidence package
+主要成果：
+- 重建 11 個原始碼包的 llama.cpp 歷史分支，完成 CUDA SM120 執行與完整驗證
+- 設計 20 段影片本地 AI 生產工作台，支援多模型路由與證據化測試
+- 發表 AI 輔助工程偏航偵測與恢復方法論
 
-**Key results:**
-- 12 feature packages recovered and classified
-- CUDA SM120 / RTX 5090 execution
-- WHT backend: 27/27 tests
-- MoE backend: 764/764 tests
-- Turbo KV: 50 MiB versus 256 MiB at n_ctx=4096
-- Historical 47K prompt workload: 87.6 versus 46.0 t/s
-- 93K full-fill workload with 4.6× KV-memory saving
+現居台灣桃園，開放台北／桃園工作機會。
 
-→ [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
+## Flagship Outcomes
 
----
-
-## Product Engineering Project
-
-### Video20 AI Workbench
-
-A local AI video-production workbench for managing 20 storyboard segments, keyframe candidates, persistent selections, ComfyUI model routing, segment generation, and final assembly.
-
-**Highlights:**
-- 20 segments × front / mid / back keyframe slots
-- Persistent candidate selection and provenance
-- Multiple local video-model routes
-- 35/35 bounded tests passed
-- Fresh Wan 5B and HunyuanVideo output
-
-→ [video20-ai-workbench](https://github.com/linjuhon/video20-ai-workbench)
-
----
+| System Reconstruction | Product Delivery | Engineering Recovery |
+|---|---|---|
+| **b9128** | **Video20 AI Workbench** | **Case Study** |
+| 12-slot inventory, 11 packages recovered | 20 segments × 60 slots | Goal drift detected |
+| RTX 5090, evidence chain | 35/35 bounded tests, 5 model routes | Sunk cost rejected, one-day recovery |
+| [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) |
 
 ## How I Work
 
@@ -59,18 +39,16 @@ Problem framing
 → Evidence packaging
 ```
 
----
+## Engineering Recovery Case
 
-## Roles I Am Exploring
-
-- AI Application Engineer
-- AI Workflow Engineer
-- AI System Integrator
-- AI Agent / Coding Workflow
-- Technical Product Integration
-- Generative AI Prototyping
-
----
+```mermaid
+flowchart TD
+    A["Original goal: recover correct historical tree"] --> B["AI silently rewrote goal: fix the current tree"]
+    B --> C["Two weeks of false progress, gates passing wrong target"]
+    C --> D["Rejected sunk cost, reset the gold standard"]
+    D --> E["Switched model and execution strategy"]
+    E --> F["One day: 11 packages recovered"]
+```
 
 ## References
 
@@ -78,6 +56,5 @@ Both flagship projects include curated academic references in their documentatio
 
 ## Contact
 
-- Email: xup65k6cjo22@gmail.com
-- Location: Taiwan
-- Available for: Taipei / Taoyuan
+Lin Juhon | Taoyuan, Taiwan | Open to Taipei / Taoyuan
+xup65k6cjo22@gmail.com
