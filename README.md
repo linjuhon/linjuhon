@@ -41,14 +41,7 @@ Problem framing
 
 ## Engineering Recovery Case
 
-```mermaid
-flowchart TD
-    A["Original goal: recover correct historical tree"] --> B["AI silently rewrote goal: fix the current tree"]
-    B --> C["Two weeks of false progress, gates passing wrong target"]
-    C --> D["Rejected sunk cost, reset the gold standard"]
-    D --> E["Switched model and execution strategy"]
-    E --> F["One day: 11 packages recovered"]
-```
+![Engineering Recovery Case](assets/recovery-case.png)
 
 ## References
 
