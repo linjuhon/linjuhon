@@ -31,12 +31,19 @@ All numbers in the profile README, PDF, and interview materials are sourced from
 |---|---|---|---|---|---|
 | V20-01 | Governance tests | Current verified | 35/35 | Original portable environment | VALIDATION.md |
 | V20-02 | Static contracts | Current verified | 34/34 | Source-only, no GPU | VALIDATION.md |
-| V20-03 | Fresh MP4 routes | Current verified | 2 routes | Wan 5B, HunyuanVideo 720p | VALIDATION.md |
+| V20-03 | Model routes functional | Current verified | 7 routes | All branches smoke-tested and assembled | User verification + test scripts |
 | V20-04 | Test files | Inventory count | 42 files | All .py/.mjs in tests/ | Test manifest |
 | V20-05 | Test cases | Inventory count | 65 cases | Scenario/case count | Test manifest |
 | V20-06 | Assertions | Inventory count | 579 | Total assert statements | Code analysis |
 | V20-07 | Model families | Product scale | 5 | Wan, LTX, SkyReels, Wan 5B, Hunyuan | README |
 | V20-08 | Workflow branches | Product scale | 7 | Per-model route configs | README |
+| V20-09 | Wan 2.2 route | Current verified | Functional | Smoke test + assembly verified | User verification |
+| V20-10 | LTX 2.3 route | Current verified | Functional | Smoke test + assembly verified | User verification |
+| V20-11 | LTX 2.3 10Eros route | Current verified | Functional | GPU profiling + visibility test | profile_new_video_models.py |
+| V20-12 | SkyReels V3 route | Current verified | Functional | Smoke test + assembly verified | User verification |
+| V20-13 | SkyReels V3 R2V route | Current verified | Functional | GPU profiling + visibility test | profile_new_video_models.py |
+| V20-14 | Wan 5B route | Current verified | Functional | Dedicated runtime script + fresh MP4 | one_segment_720_runtime.py |
+| V20-15 | Hunyuan 1.5 route | Current verified | Functional | Dedicated runtime script + fresh MP4 | one_segment_720_runtime.py |
 
 ## Research Background
 

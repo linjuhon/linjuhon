@@ -31,9 +31,9 @@ I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, an
 - **全站式控制台** — 單一網頁介面控制 20 段影片的完整生產流程
 - **批量提示詞編輯** — 在瀏覽器中一次編輯全部 20 段 × 3 角色的提示詞
 - **三視角角色定位** — 每段獨立管理 front / mid / back 三組關鍵幀
-- **多模型路由** — 5 個模型家族、7 條工作流分支
+- **多模型路由** — 7 條模型分支全數打通並完成 smoke test 與組裝驗證：Wan 2.2、LTX 2.3、LTX 2.3 10Eros、SkyReels V3、SkyReels V3 R2V、Wan 5B、Hunyuan 1.5
 - **完整輸出控管** — 候選圖、影片、最終成片三層儲存架構
-- **35/35 受限治理測試通過**；公開 source-only checkout 可執行 34/34 靜態／無 GPU contracts；Wan 5B 與 HunyuanVideo 路線產生新的 720p MP4
+- **35/35 受限治理測試通過**；公開 source-only checkout 可執行 34/34 靜態／無 GPU contracts；7 條模型分支全數通過 smoke test 與組裝驗證，其中 Wan 5B 與 Hunyuan 1.5 有專屬 runtime 測試腳本與 fresh MP4 證據
 
 [查看產品與測試 →](https://github.com/linjuhon/video20-ai-workbench)
 
