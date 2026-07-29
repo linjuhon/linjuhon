@@ -48,12 +48,12 @@ C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／
 
 | 領域 | 能力 | 代表案例 |
 |------|------|---------|
-| 系統架構 | 多階段 × 多模塊 × 多資料庫的大型平台設計 | 占星系統：9 階段、12 模塊、7 資料庫、1,631 標籤 |
-| AI 治理 | 目標主權、上下文管理、多代理協調、衝突偵測 | Context OS、b9128 工程恢復案例 |
-| 驗證設計 | 分層測試、證據分類、假成功辨識、fingerprint 綁定 | b9128 35/35 治理測試、Video20 證據化測試架構 |
-| 技術廣度 | C++/CUDA → Python → TypeScript → 資料庫 → K8s → 觀測 | 38 章全技術棧研究總綱 |
-| AI 方法論 | 全局智能循環、探索與利用、創造力六階段、後訓練架構 | 全局智能後訓練提案 |
-| 文檔治理 | 單一事實來源、標記系統、自動生成、版本化知識 | 占星文檔處理器、Context OS Skills |
+| 系統架構 | 多階段 × 多模塊 × 多資料庫的大型平台設計 | [占星系統](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md)：9 階段、12 模塊、7 資料庫、1,631 標籤 |
+| AI 治理 | 目標主權、上下文管理、多代理協調、衝突偵測 | [Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md)、[b9128 工程恢復](https://github.com/linjuhon/b9128-reconstruction) |
+| 驗證設計 | 分層測試、證據分類、假成功辨識、fingerprint 綁定 | [b9128](https://github.com/linjuhon/b9128-reconstruction) 35/35 治理測試、[Video20](https://github.com/linjuhon/video20-ai-workbench) 證據化測試架構 |
+| 技術廣度 | C++/CUDA → Python → TypeScript → 資料庫 → K8s → 觀測 | [38 章全技術棧研究總綱](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/003-astrology-full-stack-learning-roadmap/README.md) |
+| AI 方法論 | 全局智能循環、探索與利用、創造力六階段、後訓練架構 | [全局智能後訓練提案](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/005-global-intelligence-post-training/README.md) |
+| 文檔治理 | 單一事實來源、標記系統、自動生成、版本化知識 | [占星文檔處理器](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md)、[Context OS Skills](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md) |
 
 ## Flagship Outcomes
 
