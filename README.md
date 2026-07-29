@@ -6,38 +6,43 @@ I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, an
 
 ## 中文簡介
 
-我專注於 AI 輔助工程中的問題定義、系統診斷、多代理協調、驗證設計、產品工作流整合與工程恢復。
+### AI 系統整合、工程驗證與工作流設計
 
-我不把「AI 產生程式碼」視為完成，而是持續核對原始目標、真實執行路徑、品質、效能、失敗邊界與可重現證據。
+把跨版本、跨工具與跨代理的複雜工程，整理成可執行、可測試、可交付的系統。
 
-程式實作大量由 AI 輔助完成；我負責問題定義、系統模型、方案取捨、執行方向、驗證範圍與最終整合。
+在長期迭代的 llama.cpp 專案中，11 組推理加速與模型壓縮功能分散於不同版本、分支與工作樹；隨著上游 API、CUDA 執行路徑和建置方式持續變動，原有功能無法直接合併到同一套系統中。
 
-### 系統重建 — b9128
+我負責鎖定統一基線、盤點各版本功能來源、整理依賴與整合順序，並協調多個 AI Agent 進行研究、實作、交叉審查與問題修復。每項功能均需經過實際建置、模型執行與分層測試，不能只以程式生成或編譯成功作為完成標準。
 
-我協調 AI Agent 從論文、歷史來源樹與既有 CUDA 實作中，恢復並整合 Turbo KV、WHT、FA4、EAGLE3、MTP 等功能，負責版本選擇、執行路徑診斷、驗證範圍與證據封裝。
+我的驗證流程涵蓋：
 
-12-slot historical inventory：11 個可恢復功能包，1 個保留槽位。
+**目標與版本鎖定 → 功能依賴盤點 → 隔離建置 → Smoke Test → Backend 驗證 → PPL 與品質比較 → 記憶體與速度測量 → 長上下文執行 → 證據封裝**
 
-完成 CUDA SM120 建置與執行，並對可驗證功能包完成 backend、PPL、量化、記憶體與受限 runtime 測試。
+其中已完成的核心路徑取得真實的推理速度、KV Cache 壓縮與品質驗證結果；詳細數據、測試條件和執行紀錄均保存在公開 GitHub 專案中。
 
-技術範圍涵蓋旋轉量化、KV cache、Flash Attention、自訂量化格式、MoE、投機解碼與 Multi-token Prediction。
+除了底層推理系統，我也完成本地 AI 影片工作台的端到端整合，將 20 段故事板、60 個關鍵幀槽位、多模型工作流、候選管理、影片生成與最終組裝，整合到單一瀏覽器操作介面。
 
-[查看功能包、技術解釋與完整驗證 →](https://github.com/linjuhon/b9128-reconstruction)
+### 技術範圍
 
-### 產品落地 — Video20 AI Workbench
+C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／JavaScript、ComfyUI、本地模型部署與 GPU 執行環境。
 
-本地端 AI 影片生產工作台，支援 20 段故事板 × 前/中/後三視角關鍵幀管理。
+### 我的核心價值
 
-- **全站式控制台** — 單一網頁介面控制 20 段影片的完整生產流程
-- **批量提示詞編輯** — 在瀏覽器中一次編輯全部 20 段 × 3 角色的提示詞
-- **三視角角色定位** — 每段獨立管理 front / mid / back 三組關鍵幀
-- **多模型路由** — 7 條模型分支全數打通並完成 smoke test 與組裝驗證：Wan 2.2、LTX 2.3、LTX 2.3 10Eros、SkyReels V3、SkyReels V3 R2V、Wan 5B、Hunyuan 1.5
-- **完整輸出控管** — 候選圖、影片、最終成片三層儲存架構
-- **35/35 受限治理測試通過**；公開 source-only checkout 可執行 34/34 靜態／無 GPU contracts；7 條模型分支全數通過 smoke test 與組裝驗證，其中 Wan 5B 與 Hunyuan 1.5 有專屬 runtime 測試腳本與 fresh MP4 證據
+我擅長在不完整、混亂或高度不確定的工程環境中，保持原始目標、建立可理解的系統模型、拆解問題、協調 AI 實作、辨認假成功，並用實際執行與證據判斷系統是否真正完成。
 
-[查看產品與測試 →](https://github.com/linjuhon/video20-ai-workbench)
+## 專業能力
 
-現居台灣桃園，開放台北／桃園工作機會。
+### 前端開發
+具備表單、狀態管理、候選選擇與管理介面開發能力。實作過 20 段故事板 × 前/中/後三視角的關鍵幀管理 UI、批量提示詞編輯器、LoRA 配置面板、資產管理員與最終組裝對話框。
+
+### 後端整合
+熟悉 Python API 設計、檔案系統操作、模型佇列與路由整合。實作過多模型影片生產後端，支援 7 條模型分支的動態路由、候選圖來源追溯、持久化計劃與狀態管理。
+
+### 系統維護
+掌握版本管理、配置管理、錯誤紀錄、測試架構與系統可回退性。實作過 35/35 治理測試套件、證據化測試架構、隔離政策與系統恢復程序。
+
+### AI 應用開發
+熟悉 ComfyUI 工作流設計與自訂節點開發、Ollama 與 llama.cpp 本地模型部署、多代理協作工作流、以及從論文到 CUDA 實作的推論加速技術整合。
 
 ## Flagship Outcomes
 
@@ -45,7 +50,7 @@ I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, an
 |---|---|---|
 | **b9128** | **Video20 AI Workbench** | **Case Study** |
 | 11 recovered + 1 retained | 20 segments × 60 slots | Goal drift detected |
-| RTX 5090, evidence chain | 35/35 bounded tests, 5 model families / 7 branches | Sunk cost rejected, one-day recovery |
+| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | Sunk cost rejected, one-day recovery |
 | [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) |
 
 ## How I Work
