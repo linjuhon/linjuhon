@@ -54,15 +54,16 @@ C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／
 | 技術廣度 | C++/CUDA → Python → TypeScript → 資料庫 → K8s → 觀測 | [38 章全技術棧研究總綱](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/003-astrology-full-stack-learning-roadmap/README.md) |
 | AI 方法論 | 全局智能循環、探索與利用、創造力六階段、後訓練架構 | [全局智能後訓練提案](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/005-global-intelligence-post-training/README.md) |
 | 文檔治理 | 單一事實來源、標記系統、自動生成、版本化知識 | [占星文檔處理器](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md)、[Context OS Skills](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md) |
+| Local code intelligence | Local SQLite index, provenance-bearing JSON, MCP retrieval, read-only publication checks | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
 
 ## Flagship Outcomes
 
-| 系統重建 | 產品落地 | 工程恢復 |
-|---|---|---|
-| **b9128** | **Video20 AI Workbench** | **Case Study** |
-| 11 recovered + 1 retained | 20 segments × 60 slots | Goal drift detected |
-| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | Sunk cost rejected, one-day recovery |
-| [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) |
+| 系統重建 | 產品落地 | Local AI Tooling | 工程恢復 |
+|---|---|---|---|
+| **b9128** | **Video20 AI Workbench** | **Local Code Intelligence Toolkit** | **Case Study** |
+| 11 recovered + 1 retained | 20 segments × 60 slots | 6 languages, 9 MCP tools | Goal drift detected |
+| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | 36 golden scenarios, local SQLite index | Sunk cost rejected, one-day recovery |
+| [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Explore LCI →](https://github.com/linjuhon/local-code-intelligence-toolkit) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) |
 
 ## How I Work
 

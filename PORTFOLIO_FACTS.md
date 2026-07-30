@@ -45,6 +45,16 @@ All numbers in the profile README, PDF, and interview materials are sourced from
 | V20-14 | Wan 5B route | Current verified | Functional | Dedicated runtime script + fresh MP4 | one_segment_720_runtime.py |
 | V20-15 | Hunyuan 1.5 route | Current verified | Functional | Dedicated runtime script + fresh MP4 | one_segment_720_runtime.py |
 
+## Local Code Intelligence Toolkit
+
+| ID | Claim | Type | Value | Condition | Source |
+|---|---|---|---|---|---|
+| LCI-01 | Supported language families | Product scale | 6 | C, C++, CUDA, Python, JavaScript, TypeScript | README / extract.py |
+| LCI-02 | MCP tools | Product scale | 9 | stdio tools exposed by mcp_server.py | README / mcp_server.py |
+| LCI-03 | Golden benchmark scenarios | Inventory count | 36 | Supported-language fixture scenarios | tests/fixtures/golden.json |
+| LCI-04 | Top-level pytest modules | Inventory count | 4 | CLI, service, validation, benchmark | tests/ |
+| LCI-05 | Collected test functions | Inventory count | 11 | Includes the fixture test file under pytest testpaths | pytest collection |
+
 ## Research Background
 
 | ID | Paper | Claim | Source |
