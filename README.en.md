@@ -10,7 +10,9 @@ I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, an
 
 ## 30-Second Summary
 
-I recover and integrate fragmented AI engineering work across versions, tools, and agents — turning them into testable, evidence-backed systems. My work spans low-level inference acceleration (llama.cpp, CUDA), end-to-end video production pipelines (ComfyUI, multi-model routing), and local code intelligence tooling (SQLite graph index, MCP retrieval). I do not stop at code generation: every function must build, run, and pass layered verification before I call it done.
+I recover and integrate fragmented AI engineering work across versions, tools, and agents — turning them into testable, evidence-backed systems. My work spans low-level inference acceleration (llama.cpp, CUDA), end-to-end video production pipelines (ComfyUI, multi-model routing), and local code retrieval databases (LCI). I do not stop at code generation: every function must build, run, and pass layered verification before I call it done.
+
+I built a local code retrieval database (LCI) that replaces brute-force grep with structured queries, reducing token consumption by ~20x. I completed an EAGLE3 draft model training data pipeline with observed loss reduction and ~20% acceptance. I abstracted FA4 attention's stage-level oracle validation into a general data pipeline verification methodology.
 
 ---
 
@@ -54,6 +56,14 @@ Version control, configuration management, error logging, test architecture, and
 
 ComfyUI workflow design and custom node development, Ollama and llama.cpp local model deployment, multi-agent collaboration workflows, and inference acceleration integration from paper to CUDA implementation.
 
+### Code Retrieval Database
+
+Designed and built the Local Code Intelligence Toolkit (LCI), a SQLite-based local code graph database. Supports structured indexing for 6 languages, FTS5 full-text search, 8 CLI query commands, and 9 MCP tools. Every query result carries provenance (source, semantic level, confidence), eliminating the need for AI agents to repeatedly grep or re-parse code. In 36 golden scenario validations, LCI's structured queries consume approximately 20x fewer tokens than equivalent grep operations, and results are directly consumable for downstream decisions without post-processing.
+
+### AI Data Pipeline Validation
+
+Designed a stage-level oracle validation contract that decomposes complex GPU attention computation into P0–P9 checkable stages. The pipeline locks input conditions, versions the validation contract, assigns per-stage numerical tolerances, and applies a first-divergence rule so later outputs cannot mask earlier transformation failures. This methodology maps directly to data pipeline validation, reconciliation, schema contracts, and staged ETL debugging.
+
 ---
 
 ## Architecture Overview
@@ -66,18 +76,20 @@ ComfyUI workflow design and custom node development, Ollama and llama.cpp local 
 | Technical Breadth | C++/CUDA → Python → TypeScript → Database → K8s → Observability | [38-Chapter Full-Stack Roadmap](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/003-astrology-full-stack-learning-roadmap/README.md) |
 | AI Methodology | Global intelligence loop, exploration & exploitation, six creativity stages, post-training architecture | [Global Intelligence Post-Training](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/005-global-intelligence-post-training/README.md) |
 | Documentation Governance | Single source of truth, tagging system, auto-generation, versioned knowledge | [Astrology Doc Processor](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md), [Context OS Skills](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md) |
-| Local Code Intelligence | SQLite index, provenance-bearing JSON, MCP retrieval, read-only publication checks | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| Code Retrieval Database | SQLite graph index + FTS5 full-text search, MCP structured queries, provenance-bearing JSON result contract, ~20x token savings vs grep | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| LLM Training Data Pipeline | Draft model training data pipeline, loss tracking, GGUF conversion, acceptance evidence | [b9128 EAGLE3](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
+| Data Pipeline Validation | Stage-level oracle validation, contract versioning, per-stage tolerance, first-divergence rule | [b9128 FA4](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/fa4-p0-p9) |
 
 ---
 
 ## Flagship Outcomes
 
-| System Recovery | Product Launch | Local AI Tooling | Engineering Recovery |
-|---|---|---|---|
-| **b9128** | **Video20 AI Workbench** | **Local Code Intelligence Toolkit** | **Case Study** |
-| 11 recovered + 1 retained | 20 segments × 60 slots | 6 languages, 9 MCP tools | Goal drift detected |
-| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | 36 golden scenarios, local SQLite index | Sunk cost rejected, one-day recovery |
-| [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Explore LCI →](https://github.com/linjuhon/local-code-intelligence-toolkit) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) |
+| System Recovery | Product Launch | Local AI Tooling | Engineering Recovery | LLM Data Pipeline |
+|---|---|---|---|---|
+| **b9128** | **Video20 AI Workbench** | **Local Code Intelligence Toolkit** | **Case Study** | **EAGLE3 Draft Pipeline** |
+| 11 recovered + 1 retained | 20 segments × 60 slots | 6 languages, 9 MCP tools, SQLite graph DB | Goal drift detected | DoRA training, loss 0.837→0.142 |
+| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | 36 golden scenarios, ~20x fewer tokens vs grep | Sunk cost rejected, one-day recovery | ~20% tree acceptance, GGUF bug identified |
+| [View evidence →](https://github.com/linjuhon/b9128-reconstruction) | [Watch demo →](https://github.com/linjuhon/video20-ai-workbench) | [Explore LCI →](https://github.com/linjuhon/local-code-intelligence-toolkit) | [Read case study →](https://github.com/linjuhon/ai-engineering-journal) | [View evidence →](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
 
 ---
 

@@ -10,7 +10,9 @@
 
 ## 30 秒摘要
 
-我負責恢復與整合分散於不同版本、工具與代理的 AI 工程碎片，將其轉化為可測試、有證據支撐的系統。我的工作涵蓋底層推理加速（llama.cpp、CUDA）、端到端影片生產管線（ComfyUI、多模型路由），以及本地程式碼智慧工具（SQLite 圖形索引、MCP 查詢）。我不以程式生成為終點：每項功能必須經過建置、執行與分層驗證，才算完成。
+我負責恢復與整合分散於不同版本、工具與代理的 AI 工程碎片，將其轉化為可測試、有證據支撐的系統。我的工作涵蓋底層推理加速（llama.cpp、CUDA）、端到端影片生產管線（ComfyUI、多模型路由），以及本地程式碼檢索資料庫（LCI）。我不以程式生成為終點：每項功能必須經過建置、執行與分層驗證，才算完成。
+
+我設計本地程式碼檢索資料庫（LCI），讓 AI 代理以結構化查詢取代暴力 grep，節省約 20 倍 token 消耗；完成 EAGLE3 draft model 訓練資料管線，觀察到 loss 下降與 ~20% acceptance；並將 FA4 attention 的 stage-level oracle validation 抽象為通用資料管線驗證方法。
 
 ---
 
@@ -54,6 +56,14 @@ C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／
 
 熟悉 ComfyUI 工作流設計與自訂節點開發、Ollama 與 llama.cpp 本地模型部署、多代理協作工作流、以及從論文到 CUDA 實作的推論加速技術整合。
 
+### 程式碼檢索資料庫
+
+設計並實作 Local Code Intelligence Toolkit（LCI），一個基於 SQLite 的本地程式碼圖形資料庫。支援 6 種語言的結構化索引、FTS5 全文檢索、8 個 CLI 查詢命令與 9 個 MCP 工具。每個查詢結果都附帶 provenance（來源、語意層級、信心度），讓 AI 代理不再需要暴力 grep 或重複解析程式碼。在 36 個 golden scenario 驗證中，LCI 的結構化查詢比同等 grep 節省約 20 倍 token 消耗，且結果可直接用於 downstream 決策，無需後處理。
+
+### AI 資料管線驗證
+
+設計 stage-level oracle validation contract，將複雜的 GPU attention 計算拆分為 P0–P9 多個可檢查階段。此方法鎖定輸入條件、版本化 contract、為不同階段設定 tolerance，並採用 first-divergence rule：後續結果不能掩蓋前一階段的錯誤。此方法可直接應用於資料庫 ETL、資料清洗、join、aggregation 與報表驗證的逐層資料品質檢查與錯誤定位。
+
 ---
 
 ## 架構能力總覽
@@ -66,18 +76,20 @@ C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／
 | 技術廣度 | C++/CUDA → Python → TypeScript → 資料庫 → K8s → 觀測 | [38 章全技術棧研究總綱](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/003-astrology-full-stack-learning-roadmap/README.md) |
 | AI 方法論 | 全局智能循環、探索與利用、創造力六階段、後訓練架構 | [全局智能後訓練提案](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/005-global-intelligence-post-training/README.md) |
 | 文檔治理 | 單一事實來源、標記系統、自動生成、版本化知識 | [占星文檔處理器](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md)、[Context OS Skills](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md) |
-| Local code intelligence | Local SQLite index, provenance-bearing JSON, MCP retrieval, read-only publication checks | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| 本地程式碼檢索資料庫 | SQLite 圖形索引 + FTS5 全文檢索、MCP 結構化查詢、provenance-bearing JSON 結果合約、~20x token 節省 vs grep | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| LLM 訓練資料管線 | Draft model training data pipeline、loss tracking、GGUF conversion、acceptance evidence | [b9128 EAGLE3](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
+| 資料管線驗證方法論 | Stage-level oracle validation、contract versioning、per-stage tolerance、first-divergence rule | [b9128 FA4](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/fa4-p0-p9) |
 
 ---
 
 ## 旗艦成果
 
-| 系統重建 | 產品落地 | Local AI Tooling | 工程恢復 |
-|---|---|---|---|
-| **b9128** | **Video20 AI Workbench** | **Local Code Intelligence Toolkit** | **Case Study** |
-| 11 recovered + 1 retained | 20 segments × 60 slots | 6 languages, 9 MCP tools | Goal drift detected |
-| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | 36 golden scenarios, local SQLite index | Sunk cost rejected, one-day recovery |
-| [檢視證據 →](https://github.com/linjuhon/b9128-reconstruction) | [觀看展示 →](https://github.com/linjuhon/video20-ai-workbench) | [探索 LCI →](https://github.com/linjuhon/local-code-intelligence-toolkit) | [閱讀案例 →](https://github.com/linjuhon/ai-engineering-journal) |
+| 系統重建 | 產品落地 | Local AI Tooling | 工程恢復 | LLM 資料管線 |
+|---|---|---|---|---|
+| **b9128** | **Video20 AI Workbench** | **Local Code Intelligence Toolkit** | **Case Study** | **EAGLE3 Draft Pipeline** |
+| 11 recovered + 1 retained | 20 segments × 60 slots | 6 languages, 9 MCP tools, SQLite graph DB | Goal drift detected | DoRA training, loss 0.837→0.142 |
+| RTX 5090, evidence chain | 35/35 bounded tests, 7 model branches | 36 golden scenarios, ~20x fewer tokens vs grep | Sunk cost rejected, one-day recovery | ~20% tree acceptance, GGUF bug identified |
+| [檢視證據 →](https://github.com/linjuhon/b9128-reconstruction) | [觀看展示 →](https://github.com/linjuhon/video20-ai-workbench) | [探索 LCI →](https://github.com/linjuhon/local-code-intelligence-toolkit) | [閱讀案例 →](https://github.com/linjuhon/ai-engineering-journal) | [檢視證據 →](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
 
 ---
 
