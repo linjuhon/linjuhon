@@ -76,9 +76,9 @@ C++／CUDA、Python、PowerShell、CMake、Git、REST API、JSON、HTML／CSS／
 | 技術廣度 | C++/CUDA → Python → TypeScript → 資料庫 → K8s → 觀測 | [38 章全技術棧研究總綱](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/003-astrology-full-stack-learning-roadmap/README.md) |
 | AI 方法論 | 全局智能循環、探索與利用、創造力六階段、後訓練架構 | [全局智能後訓練提案](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/005-global-intelligence-post-training/README.md) |
 | 文檔治理 | 單一事實來源、標記系統、自動生成、版本化知識 | [占星文檔處理器](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/002-astrology-system-architecture/README.md)、[Context OS Skills](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/README.md) |
-| 本地程式碼檢索資料庫 | SQLite 圖形索引 + FTS5 全文檢索、MCP 結構化查詢、provenance-bearing JSON 結果合約、~20x token 節省 vs grep | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
-| LLM 訓練資料管線 | Draft model training data pipeline、loss tracking、GGUF conversion、acceptance evidence | [b9128 EAGLE3](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
-| 資料管線驗證方法論 | Stage-level oracle validation、contract versioning、per-stage tolerance、first-divergence rule | [b9128 FA4](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/fa4-p0-p9) |
+| 本地程式碼檢索資料庫 | SQLite 圖形索引 + FTS5 全文檢索、MCP 結構化查詢、附帶來源與信心度的 JSON 結果合約、比 grep 節省約 20 倍 token | [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| LLM 訓練資料管線 | 草稿模型訓練資料管線、loss 追蹤、GGUF 轉換、acceptance 證據 | [b9128 EAGLE3](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/eagle3) |
+| 資料管線驗證方法論 | 階段式 oracle 驗證、合約版本化、各階段容忍度設定、首個偏差即為錯誤來源規則 | [b9128 FA4](https://github.com/linjuhon/b9128-reconstruction/tree/master/evidence/fa4-p0-p9) |
 
 ---
 
