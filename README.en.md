@@ -16,6 +16,21 @@ I built a local code retrieval database (LCI) that replaces brute-force grep wit
 
 ---
 
+## Connected AI Engineering Work
+
+These repositories are not isolated portfolio pieces. They are different layers of one approach to goal preservation, evidence governance, engineering reconstruction, and local AI tooling:
+
+| Project | Role | Primary content |
+|---|---|---|
+| [AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal) | Ideas and methodology hub | Goal takeover, Context OS, post-training architectures, and the complete project map |
+| [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) | Executable product | Local multi-language code graph, SQLite index, CLI, and MCP queries |
+| [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics) | Collaboration research and evidence | Long-running AI collaboration reconstructed into execution, methodology, technical candidates, and traceable evidence |
+| [TRI-100R Reconstruction](https://github.com/linjuhon/tri-100r-reconstruction) | Full reconstruction case | 58,070 source lines, 38 semantic batches, Canonical DB, bidirectional traceability, and three final reports |
+
+See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md) for the complete relationship and working-copy boundaries.
+
+---
+
 ## About
 
 I work at the intersection of AI-assisted development and systems engineering. In the long-running llama.cpp project, 11 inference acceleration and model compression features were scattered across different versions, branches, and worktrees. As the upstream API, CUDA execution paths, and build system kept changing, those features could not be merged into a single coherent system.

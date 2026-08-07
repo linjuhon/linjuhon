@@ -16,6 +16,21 @@
 
 ---
 
+## 相連的 AI 工程成果
+
+這些倉庫不是彼此獨立的零散作品，而是同一套「目標保持、證據治理、工程重建與本地工具」方法的不同層次：
+
+| 專案 | 角色 | 主要內容 |
+|---|---|---|
+| [AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal) | 理念與方法總入口 | AI 目標接管、Context OS、後訓練架構與完整專案關係圖 |
+| [Local Code Intelligence Toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit) | 可執行工具 | 本機多語言程式碼圖、SQLite 索引、CLI 與 MCP 查詢 |
+| [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics) | 協作研究與證據 | 將長期 AI 協作紀錄整理為流程、方法論、技術候選與可追溯證據 |
+| [TRI-100R Reconstruction](https://github.com/linjuhon/tri-100r-reconstruction) | 完整重建案例 | 58,070 行來源、38 批語意重建、Canonical DB、雙向追溯與三份最終文件 |
+
+完整的上下游關係與本機工作副本界線，請見 [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md)。
+
+---
+
 ## 關於我
 
 我的工作位於 AI 輔助開發與系統工程的交會點。在長期迭代的 llama.cpp 專案中，11 組推理加速與模型壓縮功能分散於不同版本、分支與工作樹；隨著上游 API、CUDA 執行路徑和建置方式持續變動，原有功能無法直接合併到同一套系統中。
