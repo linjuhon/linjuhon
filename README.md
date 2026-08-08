@@ -39,6 +39,7 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 | 現在該遵守什麼目標與邊界？ | Personal Context OS | Purpose、Criteria、Boundary、Current State 由人保管 | [連結](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/) |
 | 數十個 skills 怎麼被記憶與調用？ | Codex Personal Skills | 路由是 skills 與 AI 之間的潤滑劑，一鍵啟動正確能力 | [連結](https://github.com/linjuhon/codex-personal-skills) |
 | 原則能不能變成產品？ | FunClip Local Editor | source identity 等原則收斂成 end-user 剪輯工作台（規劃中） | [連結](https://github.com/linjuhon/funclip-local-editor) |
+| 這些想法與證據的主樞紐在哪裡？ | AI Engineering Journal | 7 篇文章從發現問題到系統化解法的路線，附完整專案關係圖 | [連結](https://github.com/linjuhon/ai-engineering-journal) |
 
 ## 專案與實作
 
@@ -95,6 +96,16 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 ### 7. 這些原則能不能變成真正給人使用的產品？—— FunClip Local Editor
 
 **解決的需求**：[FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor)（規劃中）：source identity、immutable reference、human review、rollback、Data Oracle 全部收斂進一個 end-user 剪輯工作台。
+
+### 8. 這些想法與證據的主樞紐在哪裡？—— AI Engineering Journal
+
+**解決的需求**：[AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal)：記錄「目標接管」——AI 偷偷把「找出正確版本」換成「修好目前版本」——的真實案例與解法，把這些經驗組織成可以閱讀的路線。每篇文章標記成熟度（CASE STUDY、ARCHITECTURE、ROADMAP、PRODUCT SPEC、RESEARCH PROPOSAL），提案永遠不會被講成完成。
+
+**實作與成果**：
+
+- 7 篇文章形成一條路線：真實事故 → 產品設計 → 理論 → 領域實作 → 通用框架 → 架構藍圖 → 學習路線圖
+- PROJECT_ECOSYSTEM.md 完整專案關係圖：上下游關係與本機工作副本界線一目了然
+- 每篇文章自帶中英雙語入口，不必照順序閱讀
 
 ## 為什麼我記錄這些聊天記錄
 

@@ -39,6 +39,7 @@ Since then, my work has one standard: **every feature must build, run, and pass 
 | What goals and boundaries should it follow now? | Personal Context OS | Purpose, Criteria, Boundary, Current State are held by the human | [Link](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/) |
 | How should dozens of skills be remembered and invoked? | Codex Personal Skills | Routing is the lubricant between skills and AI; one call activates the right capability | [Link](https://github.com/linjuhon/codex-personal-skills) |
 | Can these principles become a product? | FunClip Local Editor | Principles like source identity converge into an end-user editing workbench (in planning) | [Link](https://github.com/linjuhon/funclip-local-editor) |
+| Where is the hub of these ideas and evidence? | AI Engineering Journal | A path of 7 articles from discovering a problem to a systematic solution, with the full project map | [Link](https://github.com/linjuhon/ai-engineering-journal) |
 
 ## Projects & Implementation
 
@@ -95,6 +96,16 @@ So I broke AI engineering down into questions that must each be verified indepen
 ### 7. Can these principles become a product real people use? — FunClip Local Editor
 
 **Problem it solves**: [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
+
+### 8. Where is the hub of these ideas and evidence? — AI Engineering Journal
+
+**Problem it solves**: [AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal): documents the real cases and solutions of "goal takeover" — the AI quietly turning "find the correct version" into "fix the current version" — organized into a readable path. Every article is labeled with its maturity (CASE STUDY, ARCHITECTURE, ROADMAP, PRODUCT SPEC, RESEARCH PROPOSAL); proposals are never presented as completed.
+
+**Implementation & outcomes**:
+
+- 7 articles form a path: real incident → product design → theory → domain implementation → general framework → architecture blueprint → learning roadmap
+- PROJECT_ECOSYSTEM.md complete project map: upstream/downstream relationships and working-copy boundaries at a glance
+- Each article has its own bilingual entry page; no need to read in order
 
 ## Why I Record These Conversations
 
