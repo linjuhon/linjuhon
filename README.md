@@ -26,7 +26,7 @@ AI 不該只會回答問題。它應該知道何時自己不知道，不該默�
 
 ### 重建 — 把失散的 AI 工程碎片拼回可運作的系統
 
-- **b9128**：恢復 12 功能槽的 llama.cpp fork（11 個功能 + 1 個保留參考），在 RTX 5090 上建置、執行、驗證。→ [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
+- **b9128**：在 llama.cpp 基線上自行實作 11 個推理加速功能並整合實測（Turbo KV、WHT、自訂量化、MoE、FA4、speculative、EAGLE3、NextN、MTP、diffusion）。→ [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
 - **TRI-100R**：以獨立資料模型重建 58,070 行的極限優化協作紀錄，逐行來源可追溯。→ [tri-100r-reconstruction](https://github.com/linjuhon/tri-100r-reconstruction)
 
 ### 落地 — 把 AI 工作流做成可用的本地工具
@@ -51,7 +51,7 @@ AI 不該只會回答問題。它應該知道何時自己不知道，不該默�
 | 程式碼檢索 | 結構化查詢取代重複 grep，降低 AI 代理的 context 開銷 |
 | 影片生產 | 35/35 治理測試全過，7 條模型分支端到端跑通 |
 | 工程恢復 | 偵測目標漂移，一天內恢復專案 |
-| 推理加速 | 11 個功能恢復並通過分層驗證 |
+| 推理加速 | 11 個功能在 llama.cpp 基線上自製整合並通過分層驗證 |
 
 ---
 

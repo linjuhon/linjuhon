@@ -26,7 +26,7 @@ This problem has many faces — LCI answers "what did it find?", b9128 answers "
 
 ### Recover — reassemble scattered AI engineering work into working systems
 
-- **b9128**: Recovered an 11-feature llama.cpp fork (12 slots, 1 retained reference), built, executed, and verified on an RTX 5090. → [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
+- **b9128**: Implemented 11 inference acceleration features on a llama.cpp baseline — Turbo KV, WHT, custom quantization, MoE, FA4, speculative decoding, EAGLE3, NextN, MTP, and diffusion scaffolding — integrated and measured on an RTX 5090. → [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
 - **TRI-100R**: Rebuilt a 58,070-line extreme-optimization collaboration record with an independent data model and line-level traceable provenance. → [tri-100r-reconstruction](https://github.com/linjuhon/tri-100r-reconstruction)
 
 ### Build — turn AI workflows into usable local tools
@@ -51,7 +51,7 @@ See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/b
 | Code retrieval | Structured queries replace repeated grep, reducing context overhead for AI agents |
 | Video production | 35/35 governance tests pass, 7 model branches run end-to-end |
 | Engineering recovery | Goal drift detected, project recovered in one day |
-| Inference acceleration | 11 features recovered and verified through layered validation |
+| Inference acceleration | 11 features implemented on a llama.cpp baseline and verified through layered validation |
 
 ---
 
