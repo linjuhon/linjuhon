@@ -38,6 +38,14 @@ So I broke AI engineering down into questions that must each be verified indepen
 * **What is it authorized to do, and which capability should it activate?** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): research, diagnosis, implementation, evidence — with install, validation, receipt, and rollback, not just prompts.
 * **Can these principles become a product real people use?** → [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
 
+## Why I Record These Conversations
+
+Human-AI interaction is the most authentic material in AI engineering, and the raw conversation trail of human-AI collaboration is its source code.
+
+I treat every human-AI collaboration as a database problem — preserving provenance, status, traceability, and de-identified custody line by line, never allowing "said" to become "done." On one hand this demonstrates my data-processing ability (the 58,070-line TRI-100R full rebuild, forensic inventory of a 29 GB collaboration snapshot); on the other it expresses my taste for how language models should be trained: **only corpora that can distinguish plans, hypotheses, mentions, and actual execution deserve to teach a model.**
+
+Full explanation in [Project Ecosystem of the AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md).
+
 ---
 
 ## Results

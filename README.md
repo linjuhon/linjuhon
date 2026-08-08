@@ -38,6 +38,17 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 * **它現在被授權做什麼、應該啟動哪個能力？** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills)：把這些思想下放到日常操作——research、diagnosis、implementation、evidence，加上 install、validation、receipt、rollback。
 * **這些原則能不能變成真正給人使用的產品？** → [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor)（規劃中）：source identity、immutable reference、human review、rollback、Data Oracle 全部收斂進一個 end-user 剪輯工作台。
 
+## 為什麼我記錄這些聊天記錄
+
+人機交互是 AI 工程最真實的材料，而 AI 與人類合作的原始對話軌跡就是它的原始碼。
+
+我把每一段人機協作都當成資料庫問題處理——逐行保留來源、狀態、追蹤與去識別保全，
+不允許「說過的」變成「做過的」。這一方面展現我對資料庫處理的能力（58,070 行的
+TRI-100R 全量重建、29 GB 的協作快照鑑識），另一方面也展現我對語言模型該如何訓練的
+品味：**只有能分辨「計畫、假設、提及與真實執行」的語料，才值得教給模型。**
+
+完整說明見 [AI Engineering Journal 的專案生態](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md)。
+
 ---
 
 ## 達到的效果
