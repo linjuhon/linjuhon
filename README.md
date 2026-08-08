@@ -54,6 +54,8 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 - **即時樹狀索引**：實時更新整個代碼庫的結構樹，AI 進入陌生環境第一秒就理解現況，立刻節省上下文
 - **跨模組功能性檢索**：不是相似度檢索——沿樹狀圖跨模組做功能性檢索；專案越大越強，尤其適合跨專案超大型資料庫、模組化與分佈式架構的專案庫
 - **對象是 AI agent**：以最少 token 取得精確的符號、呼叫與因果，取代 grep 文本洪水
+- **可查證的答案合約**：每個查詢回傳 execution status、result found、source、semantic level、confidence 與 provenance 分開陳列——程式沒 crash 不等於查到答案，text match 不等於結構關係
+- **實測規模**：6 種語言（C/C++/CUDA/Python/JS/TS）、9 個 MCP tools、36 個 golden benchmark scenarios（bounded fixtures，不宣稱任意 codebase 準確度）；atomic rebuild 失敗不會炸掉上一版有效 index
 
 ### 2. 它做的功能真的能跑嗎？—— b9128 Reconstruction
 
@@ -64,6 +66,7 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 - **對應生成的不同位置**：11 個功能分別對應語言生成流程的各個環節
 - **適配最新技術**：每個功能對應目前網路上最新的模型與推理功能
 - **由深到淺、由淺到廣**：從最深層的 kernel 到最廣的系統整合，逐步套用並通過分層驗證
+- **RTX 5090 實測結果**：WHT 27/27 backend 測試通過、MoE 764/764 測試案例通過、KV cache buffer 50 MiB vs 256 MiB（n_ctx=4096）、Turbo3 在 FA on/off 下測得相同 PPL（delta 0.0000）；FA4 則被保留為 `Blocked / Not accepted`——沒通過的誠實標記，也是證據鏈的一部分
 
 ### 3. 它生成的 artifact 到底從哪裡來？—— Video20 AI Workbench
 
@@ -73,7 +76,7 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 
 - **完整管線**：文字生圖片 → 圖片生影片，一條龍
 - **可控導入**：三視圖控制導入的產品或建築物；可導入 LoRA 控制圖片、建築物，甚至環境
-- **版本管理是核心**：20 張圖片生成完之後，任何一張不滿意可單獨重新生成，不必整批重跑；影片同樣可單獨重生成
+- **版本管理是核心**：20 張圖片生成完之後，任何一張不滿意可單獨重新生成，不必整批重跑；影片同樣可單獨重生成——任一 segment 獨立重生不會破壞其他 segment，歷史 generation provenance 保留
 - **UI 管理與環境監看**：在 UI 介面管理後台輸出產品，並查看生成當下的上下文、知識庫等資料現況——整個環境狀態一目了然
 - **驗證**：35/35 治理測試全過，7 條模型分支端到端跑通
 
@@ -84,6 +87,7 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 **實作與成果**：
 
 - 偵測 AI 偷偷改寫目標的漂移，砍掉沉沒成本，一天內恢復專案
+- **可追蹤的資料管線**：58,070 行原始 ledger → 31,112 canonical records → 31,112 trace index → 19,827 claim registry → 19,827 master timeline → 6,319 method cases → 3,960 conflicts → 197 審查收據——把不可靠的自然語言紀錄轉成 machine-readable state database，每一行都有來源與狀態
 
 ### 5. 它現在應該遵守什麼目標、狀態與邊界？—— Personal Context OS
 

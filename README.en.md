@@ -54,6 +54,8 @@ So I broke AI engineering down into questions that must each be verified indepen
 - **Live tree index**: the structure tree of the codebase updates in real time; an AI entering an unfamiliar environment understands the state in the first second, saving context immediately
 - **Cross-module functional retrieval**: not similarity search — functional retrieval across modules along the tree; the larger the project, the stronger it gets, especially for cross-project ultra-large databases and modular/distributed project bases
 - **Built for AI agents**: precise symbols, calls, and causality in minimal tokens, replacing the grep text flood
+- **Verifiable answer contract**: every query separates execution status, result presence, source, semantic level, confidence, and provenance — a process that did not crash is not a found answer, and a text match is not a structural relationship
+- **Measured scale**: 6 language families (C/C++/CUDA/Python/JS/TS), 9 MCP tools, 36 golden benchmark scenarios (bounded fixtures — no claim of accuracy on arbitrary codebases); a failed atomic rebuild never destroys the previous valid index
 
 ### 2. Does what it builds actually run? — b9128 Reconstruction
 
@@ -64,6 +66,7 @@ So I broke AI engineering down into questions that must each be verified indepen
 - **Different positions in generation**: the 11 features each map to a stage of the language generation flow
 - **Adapting the latest technology**: each feature matches the newest models and inference techniques online
 - **Deep to shallow, shallow to broad**: applied step by step from the deepest kernel layer to the widest system integration, verified through layered validation
+- **Measured results on RTX 5090**: 27/27 WHT backend tests passed, 764/764 MoE test cases passed, KV cache buffer 50 MiB vs 256 MiB (n_ctx=4096), Turbo3 measured identical PPL with flash attention on and off (delta 0.0000); FA4 is honestly marked `Blocked / Not accepted` — a failed path labeled as failed is part of the evidence chain, not hidden
 
 ### 3. Where did the artifact it generated come from? — Video20 AI Workbench
 
@@ -73,7 +76,7 @@ So I broke AI engineering down into questions that must each be verified indepen
 
 - **Full pipeline**: text-to-image → image-to-video in one flow
 - **Controllable imports**: three-view control of imported products or buildings; LoRA imports to control images, buildings, even environments
-- **Version management is the core**: after 20 images are generated, any single image can be regenerated independently — no need to rerun the whole batch; videos likewise
+- **Version management is the core**: after 20 images are generated, any single image can be regenerated independently — no need to rerun the whole batch; videos likewise. Any segment can be regenerated on its own without disturbing the others, and the historical generation provenance is preserved
 - **UI management and environment monitoring**: manage backend outputs in the UI and inspect the live context, knowledge base, and data state at generation time — the whole environment visible at a glance
 - **Verification**: 35/35 governance tests pass, 7 model branches run end-to-end
 
@@ -84,6 +87,7 @@ So I broke AI engineering down into questions that must each be verified indepen
 **Implementation & outcomes**:
 
 - Detects the AI silently rewriting its goal, cuts sunk cost, and recovers the project in one day
+- **Traceable data pipeline**: 58,070-line source ledger → 31,112 canonical records → 31,112 trace index → 19,827 claim registry → 19,827 master timeline → 6,319 method cases → 3,960 conflicts → 197 review receipts — a pipeline that turns unreliable natural-language records into a machine-readable state database, with provenance and status on every line
 
 ### 5. What goals, state, and boundaries should it follow now? — Personal Context OS
 
