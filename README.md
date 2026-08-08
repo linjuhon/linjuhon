@@ -18,6 +18,8 @@ AI 不該只會回答問題。它應該知道何時自己不知道，不該默�
 
 從那之後，我的工作只有一個標準：**每項功能必須建置、執行、通過分層驗證，才算完成。** 程式生成或編譯成功，從來不是完成。
 
+這個問題有許多個面——LCI 解「它查到什麼」、b9128 解「它做的東西真的能跑嗎」、TRI-100R 與 Forensics 解「它過去真的做過什麼」、Context OS 解「它現在該做什麼」、Video20 與 FunClip 解「它生成的東西從哪裡來、誰保有最後權力」。這構成了我全部的技術身份：**把強、快、但不可靠的 AI，變成可被信任的工程執行單元。**
+
 ---
 
 ## 我做三件事
@@ -29,7 +31,7 @@ AI 不該只會回答問題。它應該知道何時自己不知道，不該默�
 
 ### 落地 — 把 AI 工作流做成可用的本地工具
 
-- **LCI**：本地程式碼檢索資料庫，讓 AI 代理用結構化查詢取代暴力 grep，節省約 20 倍 token。→ [local-code-intelligence-toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit)
+- **LCI**：本地程式碼檢索資料庫，讓 AI 代理以結構化查詢取代重複掃描與暴力 grep，降低 context 開銷。→ [local-code-intelligence-toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit)
 - **Video20 AI Workbench**：把 20 段故事板變成可審核的影片生產工作台。→ [video20-ai-workbench](https://github.com/linjuhon/video20-ai-workbench)
 - **funclip-local-editor**（規劃中）：本機自動成片與可審核剪輯工作台。→ [funclip-local-editor](https://github.com/linjuhon/funclip-local-editor)
 
@@ -46,7 +48,7 @@ AI 不該只會回答問題。它應該知道何時自己不知道，不該默�
 
 | 領域 | 效果 |
 |---|---|
-| 程式碼檢索 | 結構化查詢比 grep 節省約 20 倍 token |
+| 程式碼檢索 | 結構化查詢取代重複 grep，降低 AI 代理的 context 開銷 |
 | 影片生產 | 35/35 治理測試全過，7 條模型分支端到端跑通 |
 | 工程恢復 | 偵測目標漂移，一天內恢復專案 |
 | 推理加速 | 11 個功能恢復並通過分層驗證 |

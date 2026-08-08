@@ -18,6 +18,8 @@ I watched a model quietly change my task from "find the correct version" to "fix
 
 Since then, my work has one standard: **every feature must build, run, and pass layered verification before it is done.** Code generation or compilation alone was never sufficient.
 
+This problem has many faces — LCI answers "what did it find?", b9128 answers "does what it built actually run?", TRI-100R and Forensics answer "what did it actually do in the past?", Context OS answers "what should it do now?", and Video20 and FunClip answer "where did what it generated come from, and who holds final authority?". Together they form my technical identity: **turning AI that is powerful, fast, but unreliable into an engineering execution unit that can be trusted.**
+
 ---
 
 ## What I Do
@@ -29,7 +31,7 @@ Since then, my work has one standard: **every feature must build, run, and pass 
 
 ### Build — turn AI workflows into usable local tools
 
-- **LCI**: A local code retrieval database that lets AI agents replace brute-force grep with structured queries, saving ~20x tokens. → [local-code-intelligence-toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit)
+- **LCI**: A local code retrieval database that lets AI agents replace repeated repository scanning and brute-force grep with structured queries, reducing context overhead. → [local-code-intelligence-toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit)
 - **Video20 AI Workbench**: Turns a 20-segment storyboard into an auditable video production workbench. → [video20-ai-workbench](https://github.com/linjuhon/video20-ai-workbench)
 - **funclip-local-editor** (in planning): A local auto-editing and auditable video assembly workbench. → [funclip-local-editor](https://github.com/linjuhon/funclip-local-editor)
 
@@ -46,7 +48,7 @@ See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/b
 
 | Area | Result |
 |---|---|
-| Code retrieval | Structured queries use ~20x fewer tokens than grep |
+| Code retrieval | Structured queries replace repeated grep, reducing context overhead for AI agents |
 | Video production | 35/35 governance tests pass, 7 model branches run end-to-end |
 | Engineering recovery | Goal drift detected, project recovered in one day |
 | Inference acceleration | 11 features recovered and verified through layered validation |
