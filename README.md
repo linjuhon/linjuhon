@@ -30,12 +30,12 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 
 於是我開始把 AI 工程拆成幾個必須被獨立驗證的問題：
 
-* **它看到的資訊是真的嗎？** → [Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit)：Agent 進 codebase 前，compiler 證據、結構分析、文字 fallback 不准混成同一種「我找到了」；atomic rebuild 失敗也不能炸掉上一版有效 index。
-* **它做的功能真的能跑嗎？** → [b9128](https://github.com/linjuhon/b9128-reconstruction)：把多條 llama.cpp 推理加速功能放到同一個 baseline 上整合、執行、驗證——CUDA、PPL、記憶體、吞吐，不是編譯過就算成功。
+* **它看到的資訊是真的嗎？它會在大批文本裡迷路嗎？** → [Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit)：瘋狂 grep 的問題不是慢，而是模型被海量文本淹沒、遺失過程、回答品質下降。LCI 用結構化索引取代文本洪水——compiler 證據、結構分析、文字 fallback 各歸各的位，讓 AI 看到精確的符號與因果，而不是幾千行相關文本；atomic rebuild 失敗也不會炸掉上一版有效 index。
+* **它做的功能真的能跑嗎？** → [b9128](https://github.com/linjuhon/b9128-reconstruction)：把論文數學的完美性落地到 CUDA GPU，跨功能整合實作、執行、驗證——CUDA、PPL、記憶體、吞吐。它真正處理的是 Oracle 資料管線的準確性：面對 CUDA 黑盒子，用最小的探針定位抖動、隔離變數、確保每一筆資料在管線中流通無損。
 * **它生成的 artifact 到底從哪裡來？** → [Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench)：保留 prompt、model branch、fingerprint、source identity，現在的設定不能回頭污染歷史 output。
-* **它過去宣稱做過的事情真的發生過嗎？** → [TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics)：`PLANNED_NOT_EXECUTED`、`HYPOTHESIS`、`MENTIONED` 不能偷偷升格成完成。我做的 Gate 也會阻止我自己亂宣稱成果——151 張 eligibility cards 被自己的 Gate 卡到正式論文資格 0。
+* **它過去宣稱做過的事情真的發生過嗎？** → [TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics)：我與 AI 交互留下的全部資訊，由我自己標示重要的地方——`PLANNED_NOT_EXECUTED`、`HYPOTHESIS`、`MENTIONED` 不能偷偷升格成完成；我做的 Gate 也會阻止我自己亂宣稱成果（151 張卡 → 論文資格 0）。這不是解決問題的細節，而是語言模型下一步該學的：以證據推進、維持整個架構不崩潰。
 * **它現在應該遵守什麼目標、狀態與邊界？** → [Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/)：AI 執行以前，Purpose、Criteria、Boundary、Current State 該由誰保管，而不讓 Skills 自己變成 Source of Truth。
-* **它現在被授權做什麼、應該啟動哪個能力？** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills)：把這些思想下放到日常操作——research、diagnosis、implementation、evidence，加上 install、validation、receipt、rollback。
+* **數十個 skills 該怎麼被記憶與調用？** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills)：skills 太多、太繁雜、人類記憶困難，但它們都是重要功能。路由是 skills 與 AI 之間的潤滑劑——結構化每個 skill 的關係、調用規則與邊界，一鍵啟動正確的能力，我不需要記住所有調用細節；真正需要時，AI 反而會告訴我該怎麼解決。
 * **這些原則能不能變成真正給人使用的產品？** → [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor)（規劃中）：source identity、immutable reference、human review、rollback、Data Oracle 全部收斂進一個 end-user 剪輯工作台。
 
 ## 為什麼我記錄這些聊天記錄
