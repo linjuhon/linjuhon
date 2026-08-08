@@ -115,21 +115,6 @@ I treat every human-AI collaboration as a database problem — preserving proven
 
 Full explanation in [Project Ecosystem of the AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md).
 
-## How I Work
-
-```
-Problem framing
-→ System modeling
-→ Task decomposition
-→ Multi-agent execution
-→ Cross-agent review
-→ Runtime observation
-→ Result evaluation
-→ Evidence packaging
-```
-
-See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md) for the complete relationship and working-copy boundaries.
-
 ---
 
 ## Contact

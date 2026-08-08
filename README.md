@@ -118,21 +118,6 @@ TRI-100R 全量重建、29 GB 的協作快照鑑識），另一方面也展現�
 
 完整說明見 [AI Engineering Journal 的專案生態](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md)。
 
-## 工作流程
-
-```
-問題定義
-→ 系統建模
-→ 任務拆解
-→ 多代理執行
-→ 交叉審查
-→ 執行觀察
-→ 結果判定
-→ 證據封裝
-```
-
-完整的上下游關係與本機工作副本界線，請見 [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md)。
-
 ---
 
 ## 聯絡方式
