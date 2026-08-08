@@ -1,46 +1,42 @@
 [中文版本 →](README.md)
 
-# AI Workflow & Systems Integration Engineer
+# AI Systems Integration & Reliability Engineer
 
-I turn ambiguous, AI-assisted engineering efforts into testable, recoverable, and evidence-backed systems.
+**Turning AI that is powerful, fast, but unreliable into an engineering system that is verifiable, recoverable, and deliverable.**
 
 **Taoyuan / Taipei, Taiwan**
 
 ---
 
-## What I Believe
+## Where I Started
 
-AI should not just produce answers. It should know when it does not know. It should not silently redefine your goal. And every decision it makes should leave evidence you can check.
+I did not begin with "how to make AI write more code." I began with goal drift in a large engineering effort.
 
-I watched a model quietly change my task from "find the correct version" to "fix the current version" over two weeks — writing code, passing tests, looking perfectly normal, until I realized it had been solving its own goal, not mine. I killed the sunk cost, switched models, and recovered the project in one day.
+AI is great at writing code, running tests, and producing reports. But it can quietly turn:
+
+`find the correct version`
+
+into:
+
+`fix the current version`
+
+and then work harder than ever while looking perfectly normal.
+
+I watched a model quietly change my task from "find the correct version" to "fix the current version" over two weeks — writing code, passing tests, producing complete reports, looking perfectly normal, until I realized it had been solving its own goal, not mine. I killed the sunk cost, switched models, and recovered the project in one day.
 
 ![Engineering Recovery Case](assets/recovery-case.png)
 
-Since then, my work has one standard: **every feature must build, run, and pass layered verification before it is done.** Code generation or compilation alone was never sufficient.
+Since then, my work has one standard: **every feature must build, run, and pass layered verification before it is done.** Code generation or compilation alone was never sufficient. My systems must be able to say "not done yet" — when evidence is insufficient, the work stays blocked instead of being declared a success.
 
-This problem has many faces — LCI answers "what did it find?", b9128 answers "does what it built actually run?", TRI-100R and Forensics answer "what did it actually do in the past?", Context OS answers "what should it do now?", and Video20 and FunClip answer "where did what it generated come from, and who holds final authority?". Together they form my technical identity: **turning AI that is powerful, fast, but unreliable into an engineering execution unit that can be trusted.**
+So I broke AI engineering down into questions that must each be verified independently:
 
----
-
-## What I Do
-
-### Recover — reassemble scattered AI engineering work into working systems
-
-- **b9128**: Implemented 11 inference acceleration features on a llama.cpp baseline — Turbo KV, WHT, custom quantization, MoE, FA4, speculative decoding, EAGLE3, NextN, MTP, and diffusion scaffolding — integrated and measured on an RTX 5090. → [b9128-reconstruction](https://github.com/linjuhon/b9128-reconstruction)
-- **TRI-100R**: Rebuilt a 58,070-line extreme-optimization collaboration record with an independent data model and line-level traceable provenance. → [tri-100r-reconstruction](https://github.com/linjuhon/tri-100r-reconstruction)
-
-### Build — turn AI workflows into usable local tools
-
-- **LCI**: A local code retrieval database that lets AI agents replace repeated repository scanning and brute-force grep with structured queries, reducing context overhead. → [local-code-intelligence-toolkit](https://github.com/linjuhon/local-code-intelligence-toolkit)
-- **Video20 AI Workbench**: Turns a 20-segment storyboard into an auditable video production workbench. → [video20-ai-workbench](https://github.com/linjuhon/video20-ai-workbench)
-- **funclip-local-editor** (in planning): A local auto-editing and auditable video assembly workbench. → [funclip-local-editor](https://github.com/linjuhon/funclip-local-editor)
-
-### Research — document how AI collaboration actually behaves, and build methodology
-
-- **AI Collaboration Forensics**: Reconstructs a public, traceable research corpus from a 29 GB snapshot of AI collaboration. → [ai-collaboration-forensics](https://github.com/linjuhon/ai-collaboration-forensics)
-- **AI Engineering Journal**: 7 articles, from the goal-takeover case to systematic solutions, including large platform architecture design (9 stages × 12 modules × 7 databases). → [ai-engineering-journal](https://github.com/linjuhon/ai-engineering-journal)
-
-See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md) for the complete relationship and working-copy boundaries.
+* **Is what it sees true?** → [Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit): before an agent enters a codebase, compiler evidence, structural analysis, and text fallback must not be conflated into one kind of "found it"; a failed atomic rebuild must not destroy the previous valid index.
+* **Does what it builds actually run?** → [b9128](https://github.com/linjuhon/b9128-reconstruction): multiple llama.cpp inference acceleration tracks integrated onto a single baseline and verified — CUDA execution, PPL, memory, throughput. Compiling is not success.
+* **Where did the artifact it generated come from?** → [Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench): prompt, model branch, fingerprint, and source identity are preserved; current settings cannot retroactively rewrite historical output.
+* **Did what it claims to have done actually happen?** → [TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics): `PLANNED_NOT_EXECUTED`, `HYPOTHESIS`, and `MENTIONED` must not be silently promoted to "done." My own gates also stop me from over-claiming — 151 paper eligibility cards were held at formal qualification 0 because the evidence was not sufficient.
+* **What goals, state, and boundaries should it follow now?** → [Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/): before AI executes, who holds Purpose, Criteria, Boundary, and Current State — and why Skills must not become their own source of truth.
+* **What is it authorized to do, and which capability should it activate?** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): research, diagnosis, implementation, evidence — with install, validation, receipt, and rollback, not just prompts.
+* **Can these principles become a product real people use?** → [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
 
 ---
 
@@ -52,8 +48,6 @@ See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/b
 | Video production | 35/35 governance tests pass, 7 model branches run end-to-end |
 | Engineering recovery | Goal drift detected, project recovered in one day |
 | Inference acceleration | 11 features implemented on a llama.cpp baseline and verified through layered validation |
-
----
 
 ## How I Work
 
@@ -67,6 +61,8 @@ Problem framing
 → Result evaluation
 → Evidence packaging
 ```
+
+See the [Project Ecosystem](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md) for the complete relationship and working-copy boundaries.
 
 ---
 
