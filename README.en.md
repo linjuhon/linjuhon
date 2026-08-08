@@ -50,12 +50,29 @@ Full explanation in [Project Ecosystem of the AI Engineering Journal](https://gi
 
 ## Results
 
-| Area | Result |
-|---|---|
-| Code retrieval | Structured queries replace repeated grep, reducing context overhead for AI agents |
-| Video production | 35/35 governance tests pass, 7 model branches run end-to-end |
-| Engineering recovery | Goal drift detected, project recovered in one day |
-| Inference acceleration | 11 features implemented on a llama.cpp baseline and verified through layered validation |
+### Code Retrieval — An Intelligence Graph for AI
+
+- **Live tree index**: the structure tree of the codebase updates in real time; an AI entering an unfamiliar environment understands the state in the first second, saving context immediately
+- **Cross-module functional retrieval**: not similarity search — functional retrieval across modules along the tree; the larger the project, the stronger it gets, especially for cross-project ultra-large databases and modular/distributed project bases
+- **Built for AI agents**: precise symbols, calls, and causality in minimal tokens, replacing the grep text flood
+
+### Video Production — A Controllable, Reviewable Generation Workbench
+
+- **Full pipeline**: text-to-image → image-to-video in one flow
+- **Controllable imports**: three-view control of imported products or buildings; LoRA imports to control images, buildings, even environments
+- **Version management is the core**: after 20 images are generated, any single image can be regenerated independently — no need to rerun the whole batch; videos likewise
+- **UI management and environment monitoring**: manage backend outputs in the UI and inspect the live context, knowledge base, and data state at generation time — the whole environment visible at a glance
+- **Verification**: 35/35 governance tests pass, 7 model branches run end-to-end
+
+### Inference Acceleration — 11 Features Covering Every Layer of Language Generation
+
+- **Different positions in generation**: the 11 features each map to a stage of the language generation flow
+- **Adapting the latest technology**: each feature matches the newest models and inference techniques online
+- **Deep to shallow, shallow to broad**: applied step by step from the deepest kernel layer to the widest system integration, verified through layered validation
+
+### Engineering Recovery — Goal Drift Detection
+
+- Detects the AI silently rewriting its goal, cuts sunk cost, and recovers the project in one day
 
 ## How I Work
 
