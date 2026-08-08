@@ -40,37 +40,61 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 | 數十個 skills 怎麼被記憶與調用？ | Codex Personal Skills | 路由是 skills 與 AI 之間的潤滑劑，一鍵啟動正確能力 | [連結](https://github.com/linjuhon/codex-personal-skills) |
 | 原則能不能變成產品？ | FunClip Local Editor | source identity 等原則收斂成 end-user 剪輯工作台（規劃中） | [連結](https://github.com/linjuhon/funclip-local-editor) |
 
-## 專案詳情
+## 專案與實作
 
 於是我開始把 AI 工程拆成幾個必須被獨立驗證的問題：
 
-### 1. 它看到的資訊是真的嗎？它會在大批文本裡迷路嗎？
+### 1. 它看到的資訊是真的嗎？它會在大批文本裡迷路嗎？—— Local Code Intelligence
 
-[Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit)：瘋狂 grep 的問題不是慢，而是模型被海量文本淹沒、遺失過程、回答品質下降。LCI 用結構化索引取代文本洪水——compiler 證據、結構分析、文字 fallback 各歸各的位，讓 AI 看到精確的符號與因果，而不是幾千行相關文本；atomic rebuild 失敗也不會炸掉上一版有效 index。
+**解決的需求**：[Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit)：瘋狂 grep 的問題不是慢，而是模型被海量文本淹沒、遺失過程、回答品質下降。LCI 用結構化索引取代文本洪水——compiler 證據、結構分析、文字 fallback 各歸各的位，讓 AI 看到精確的符號與因果，而不是幾千行相關文本；atomic rebuild 失敗也不會炸掉上一版有效 index。
 
-### 2. 它做的功能真的能跑嗎？
+**實作與成果**：
 
-[b9128](https://github.com/linjuhon/b9128-reconstruction)：把論文數學的完美性落地到 CUDA GPU，跨功能整合實作、執行、驗證——CUDA、PPL、記憶體、吞吐。它真正處理的是 Oracle 資料管線的準確性：面對 CUDA 黑盒子，用最小的探針定位抖動、隔離變數、確保每一筆資料在管線中流通無損。
+- **即時樹狀索引**：實時更新整個代碼庫的結構樹，AI 進入陌生環境第一秒就理解現況，立刻節省上下文
+- **跨模組功能性檢索**：不是相似度檢索——沿樹狀圖跨模組做功能性檢索；專案越大越強，尤其適合跨專案超大型資料庫、模組化與分佈式架構的專案庫
+- **對象是 AI agent**：以最少 token 取得精確的符號、呼叫與因果，取代 grep 文本洪水
 
-### 3. 它生成的 artifact 到底從哪裡來？
+### 2. 它做的功能真的能跑嗎？—— b9128 Reconstruction
 
-[Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench)：保留 prompt、model branch、fingerprint、source identity，現在的設定不能回頭污染歷史 output。
+**解決的需求**：[b9128](https://github.com/linjuhon/b9128-reconstruction)：把論文數學的完美性落地到 CUDA GPU，跨功能整合實作、執行、驗證——CUDA、PPL、記憶體、吞吐。它真正處理的是 Oracle 資料管線的準確性：面對 CUDA 黑盒子，用最小的探針定位抖動、隔離變數、確保每一筆資料在管線中流通無損。
 
-### 4. 它過去宣稱做過的事情真的發生過嗎？
+**實作與成果**：
 
-[TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics)：我與 AI 交互留下的全部資訊，由我自己標示重要的地方——`PLANNED_NOT_EXECUTED`、`HYPOTHESIS`、`MENTIONED` 不能偷偷升格成完成；我做的 Gate 也會阻止我自己亂宣稱成果（151 張卡 → 論文資格 0）。這不是解決問題的細節，而是語言模型下一步該學的：以證據推進、維持整個架構不崩潰。
+- **對應生成的不同位置**：11 個功能分別對應語言生成流程的各個環節
+- **適配最新技術**：每個功能對應目前網路上最新的模型與推理功能
+- **由深到淺、由淺到廣**：從最深層的 kernel 到最廣的系統整合，逐步套用並通過分層驗證
 
-### 5. 它現在應該遵守什麼目標、狀態與邊界？
+### 3. 它生成的 artifact 到底從哪裡來？—— Video20 AI Workbench
 
-[Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/)：AI 執行以前，Purpose、Criteria、Boundary、Current State 該由誰保管，而不讓 Skills 自己變成 Source of Truth。
+**解決的需求**：[Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench)：保留 prompt、model branch、fingerprint、source identity，現在的設定不能回頭污染歷史 output。
 
-### 6. 數十個 skills 該怎麼被記憶與調用？
+**實作與成果**：
 
-[Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills)：skills 太多、太繁雜、人類記憶困難，但它們都是重要功能。路由是 skills 與 AI 之間的潤滑劑——結構化每個 skill 的關係、調用規則與邊界，一鍵啟動正確的能力，我不需要記住所有調用細節；真正需要時，AI 反而會告訴我該怎麼解決。
+- **完整管線**：文字生圖片 → 圖片生影片，一條龍
+- **可控導入**：三視圖控制導入的產品或建築物；可導入 LoRA 控制圖片、建築物，甚至環境
+- **版本管理是核心**：20 張圖片生成完之後，任何一張不滿意可單獨重新生成，不必整批重跑；影片同樣可單獨重生成
+- **UI 管理與環境監看**：在 UI 介面管理後台輸出產品，並查看生成當下的上下文、知識庫等資料現況——整個環境狀態一目了然
+- **驗證**：35/35 治理測試全過，7 條模型分支端到端跑通
 
-### 7. 這些原則能不能變成真正給人使用的產品？
+### 4. 它過去宣稱做過的事情真的發生過嗎？—— TRI-100R / AI Collaboration Forensics
 
-[FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor)（規劃中）：source identity、immutable reference、human review、rollback、Data Oracle 全部收斂進一個 end-user 剪輯工作台。
+**解決的需求**：[TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics)：我與 AI 交互留下的全部資訊，由我自己標示重要的地方——`PLANNED_NOT_EXECUTED`、`HYPOTHESIS`、`MENTIONED` 不能偷偷升格成完成；我做的 Gate 也會阻止我自己亂宣稱成果（151 張卡 → 論文資格 0）。這不是解決問題的細節，而是語言模型下一步該學的：以證據推進、維持整個架構不崩潰。
+
+**實作與成果**：
+
+- 偵測 AI 偷偷改寫目標的漂移，砍掉沉沒成本，一天內恢復專案
+
+### 5. 它現在應該遵守什麼目標、狀態與邊界？—— Personal Context OS
+
+**解決的需求**：[Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/)：AI 執行以前，Purpose、Criteria、Boundary、Current State 該由誰保管，而不讓 Skills 自己變成 Source of Truth。
+
+### 6. 數十個 skills 該怎麼被記憶與調用？—— Codex Personal Skills
+
+**解決的需求**：[Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills)：skills 太多、太繁雜、人類記憶困難，但它們都是重要功能。路由是 skills 與 AI 之間的潤滑劑——結構化每個 skill 的關係、調用規則與邊界，一鍵啟動正確的能力，我不需要記住所有調用細節；真正需要時，AI 反而會告訴我該怎麼解決。
+
+### 7. 這些原則能不能變成真正給人使用的產品？—— FunClip Local Editor
+
+**解決的需求**：[FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor)（規劃中）：source identity、immutable reference、human review、rollback、Data Oracle 全部收斂進一個 end-user 剪輯工作台。
 
 ## 為什麼我記錄這些聊天記錄
 
@@ -82,34 +106,6 @@ TRI-100R 全量重建、29 GB 的協作快照鑑識），另一方面也展現�
 品味：**只有能分辨「計畫、假設、提及與真實執行」的語料，才值得教給模型。**
 
 完整說明見 [AI Engineering Journal 的專案生態](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md)。
-
----
-
-## 達到的效果
-
-### 程式碼檢索 —— 給 AI 的智慧圖庫
-
-- **即時樹狀索引**：實時更新整個代碼庫的結構樹，AI 進入陌生環境第一秒就理解現況，立刻節省上下文
-- **跨模組功能性檢索**：不是相似度檢索——沿樹狀圖跨模組做功能性檢索；專案越大越強，尤其適合跨專案超大型資料庫、模組化與分佈式架構的專案庫
-- **對象是 AI agent**：以最少 token 取得精確的符號、呼叫與因果，取代 grep 文本洪水
-
-### 影片生產 —— 可控、可回看的生成工作台
-
-- **完整管線**：文字生圖片 → 圖片生影片，一條龍
-- **可控導入**：三視圖控制導入的產品或建築物；可導入 LoRA 控制圖片、建築物，甚至環境
-- **版本管理是核心**：20 張圖片生成完之後，任何一張不滿意可單獨重新生成，不必整批重跑；影片同樣可單獨重生成
-- **UI 管理與環境監看**：在 UI 介面管理後台輸出產品，並查看生成當下的上下文、知識庫等資料現況——整個環境狀態一目了然
-- **驗證**：35/35 治理測試全過，7 條模型分支端到端跑通
-
-### 推理加速 —— 11 個功能覆蓋語言生成每一層
-
-- **對應生成的不同位置**：11 個功能分別對應語言生成流程的各個環節
-- **適配最新技術**：每個功能對應目前網路上最新的模型與推理功能
-- **由深到淺、由淺到廣**：從最深層的 kernel 到最廣的系統整合，逐步套用並通過分層驗證
-
-### 工程恢復 —— 目標漂移偵測
-
-- 偵測 AI 偷偷改寫目標的漂移，砍掉沉沒成本，一天內恢復專案
 
 ## 工作流程
 

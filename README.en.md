@@ -40,37 +40,61 @@ Since then, my work has one standard: **every feature must build, run, and pass 
 | How should dozens of skills be remembered and invoked? | Codex Personal Skills | Routing is the lubricant between skills and AI; one call activates the right capability | [Link](https://github.com/linjuhon/codex-personal-skills) |
 | Can these principles become a product? | FunClip Local Editor | Principles like source identity converge into an end-user editing workbench (in planning) | [Link](https://github.com/linjuhon/funclip-local-editor) |
 
-## Project Details
+## Projects & Implementation
 
 So I broke AI engineering down into questions that must each be verified independently:
 
-### 1. Is what it sees true? Does it get lost in a flood of text?
+### 1. Is what it sees true? Does it get lost in a flood of text? — Local Code Intelligence
 
-[Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit): the problem with frantic grep is not slowness — it is the model drowning in masses of text, losing the process, and degrading answer quality. LCI replaces the text flood with a structured index — compiler evidence, structural analysis, and text fallback each in their own lane, letting the AI see precise symbols and causal relationships instead of thousands of lines of related text; a failed atomic rebuild never destroys the previous valid index.
+**Problem it solves**: [Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit): the problem with frantic grep is not slowness — it is the model drowning in masses of text, losing the process, and degrading answer quality. LCI replaces the text flood with a structured index — compiler evidence, structural analysis, and text fallback each in their own lane, letting the AI see precise symbols and causal relationships instead of thousands of lines of related text; a failed atomic rebuild never destroys the previous valid index.
 
-### 2. Does what it builds actually run?
+**Implementation & outcomes**:
 
-[b9128](https://github.com/linjuhon/b9128-reconstruction): taking the perfection of paper mathematics down to CUDA GPUs, integrating multiple features, executing, and verifying — CUDA, PPL, memory, throughput. What it really handles is the accuracy of an Oracle data pipeline: against the CUDA black box, using the smallest probes to locate jitter, isolate variables, and ensure every datum flows through the pipeline without loss.
+- **Live tree index**: the structure tree of the codebase updates in real time; an AI entering an unfamiliar environment understands the state in the first second, saving context immediately
+- **Cross-module functional retrieval**: not similarity search — functional retrieval across modules along the tree; the larger the project, the stronger it gets, especially for cross-project ultra-large databases and modular/distributed project bases
+- **Built for AI agents**: precise symbols, calls, and causality in minimal tokens, replacing the grep text flood
 
-### 3. Where did the artifact it generated come from?
+### 2. Does what it builds actually run? — b9128 Reconstruction
 
-[Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench): prompt, model branch, fingerprint, and source identity are preserved; current settings cannot retroactively rewrite historical output.
+**Problem it solves**: [b9128](https://github.com/linjuhon/b9128-reconstruction): taking the perfection of paper mathematics down to CUDA GPUs, integrating multiple features, executing, and verifying — CUDA, PPL, memory, throughput. What it really handles is the accuracy of an Oracle data pipeline: against the CUDA black box, using the smallest probes to locate jitter, isolate variables, and ensure every datum flows through the pipeline without loss.
 
-### 4. Did what it claims to have done actually happen?
+**Implementation & outcomes**:
 
-[TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics): all the information left from my interaction with AI, with the important parts marked by me — `PLANNED_NOT_EXECUTED`, `HYPOTHESIS`, and `MENTIONED` must not be silently promoted to "done"; my own gates also stop me from over-claiming (151 cards held at paper qualification 0). This is not the detail of solving problems — it is what language models should learn next: advancing on evidence and keeping the whole architecture from collapsing.
+- **Different positions in generation**: the 11 features each map to a stage of the language generation flow
+- **Adapting the latest technology**: each feature matches the newest models and inference techniques online
+- **Deep to shallow, shallow to broad**: applied step by step from the deepest kernel layer to the widest system integration, verified through layered validation
 
-### 5. What goals, state, and boundaries should it follow now?
+### 3. Where did the artifact it generated come from? — Video20 AI Workbench
 
-[Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/): before AI executes, who holds Purpose, Criteria, Boundary, and Current State — and why Skills must not become their own source of truth.
+**Problem it solves**: [Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench): prompt, model branch, fingerprint, and source identity are preserved; current settings cannot retroactively rewrite historical output.
 
-### 6. How should dozens of skills be remembered and invoked?
+**Implementation & outcomes**:
 
-[Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): skills are too many, too tangled, and hard for a human to remember — yet each one is an important capability. Routing is the lubricant between skills and AI: it structures each skill's relationships, invocation rules, and boundaries, activating the right capability with one call, so I do not need to memorize every invocation detail; when I really need it, the AI is the one that tells me how to solve the problem.
+- **Full pipeline**: text-to-image → image-to-video in one flow
+- **Controllable imports**: three-view control of imported products or buildings; LoRA imports to control images, buildings, even environments
+- **Version management is the core**: after 20 images are generated, any single image can be regenerated independently — no need to rerun the whole batch; videos likewise
+- **UI management and environment monitoring**: manage backend outputs in the UI and inspect the live context, knowledge base, and data state at generation time — the whole environment visible at a glance
+- **Verification**: 35/35 governance tests pass, 7 model branches run end-to-end
 
-### 7. Can these principles become a product real people use?
+### 4. Did what it claims to have done actually happen? — TRI-100R / AI Collaboration Forensics
 
-[FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
+**Problem it solves**: [TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics): all the information left from my interaction with AI, with the important parts marked by me — `PLANNED_NOT_EXECUTED`, `HYPOTHESIS`, and `MENTIONED` must not be silently promoted to "done"; my own gates also stop me from over-claiming (151 cards held at paper qualification 0). This is not the detail of solving problems — it is what language models should learn next: advancing on evidence and keeping the whole architecture from collapsing.
+
+**Implementation & outcomes**:
+
+- Detects the AI silently rewriting its goal, cuts sunk cost, and recovers the project in one day
+
+### 5. What goals, state, and boundaries should it follow now? — Personal Context OS
+
+**Problem it solves**: [Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/): before AI executes, who holds Purpose, Criteria, Boundary, and Current State — and why Skills must not become their own source of truth.
+
+### 6. How should dozens of skills be remembered and invoked? — Codex Personal Skills
+
+**Problem it solves**: [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): skills are too many, too tangled, and hard for a human to remember — yet each one is an important capability. Routing is the lubricant between skills and AI: it structures each skill's relationships, invocation rules, and boundaries, activating the right capability with one call, so I do not need to memorize every invocation detail; when I really need it, the AI is the one that tells me how to solve the problem.
+
+### 7. Can these principles become a product real people use? — FunClip Local Editor
+
+**Problem it solves**: [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
 
 ## Why I Record These Conversations
 
@@ -79,34 +103,6 @@ Human-AI interaction is the most authentic material in AI engineering, and the r
 I treat every human-AI collaboration as a database problem — preserving provenance, status, traceability, and de-identified custody line by line, never allowing "said" to become "done." On one hand this demonstrates my data-processing ability (the 58,070-line TRI-100R full rebuild, forensic inventory of a 29 GB collaboration snapshot); on the other it expresses my taste for how language models should be trained: **only corpora that can distinguish plans, hypotheses, mentions, and actual execution deserve to teach a model.**
 
 Full explanation in [Project Ecosystem of the AI Engineering Journal](https://github.com/linjuhon/ai-engineering-journal/blob/main/PROJECT_ECOSYSTEM.md).
-
----
-
-## Results
-
-### Code Retrieval — An Intelligence Graph for AI
-
-- **Live tree index**: the structure tree of the codebase updates in real time; an AI entering an unfamiliar environment understands the state in the first second, saving context immediately
-- **Cross-module functional retrieval**: not similarity search — functional retrieval across modules along the tree; the larger the project, the stronger it gets, especially for cross-project ultra-large databases and modular/distributed project bases
-- **Built for AI agents**: precise symbols, calls, and causality in minimal tokens, replacing the grep text flood
-
-### Video Production — A Controllable, Reviewable Generation Workbench
-
-- **Full pipeline**: text-to-image → image-to-video in one flow
-- **Controllable imports**: three-view control of imported products or buildings; LoRA imports to control images, buildings, even environments
-- **Version management is the core**: after 20 images are generated, any single image can be regenerated independently — no need to rerun the whole batch; videos likewise
-- **UI management and environment monitoring**: manage backend outputs in the UI and inspect the live context, knowledge base, and data state at generation time — the whole environment visible at a glance
-- **Verification**: 35/35 governance tests pass, 7 model branches run end-to-end
-
-### Inference Acceleration — 11 Features Covering Every Layer of Language Generation
-
-- **Different positions in generation**: the 11 features each map to a stage of the language generation flow
-- **Adapting the latest technology**: each feature matches the newest models and inference techniques online
-- **Deep to shallow, shallow to broad**: applied step by step from the deepest kernel layer to the widest system integration, verified through layered validation
-
-### Engineering Recovery — Goal Drift Detection
-
-- Detects the AI silently rewriting its goal, cuts sunk cost, and recovers the project in one day
 
 ## How I Work
 
