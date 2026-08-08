@@ -28,15 +28,49 @@ I watched a model quietly change my task from "find the correct version" to "fix
 
 Since then, my work has one standard: **every feature must build, run, and pass layered verification before it is done.** Code generation or compilation alone was never sufficient. My systems must be able to say "not done yet" — when evidence is insufficient, the work stays blocked instead of being declared a success.
 
+## Project Index
+
+| Question | Project | One-line positioning | Link |
+|---|---|---|---|
+| Is what it sees true? | Local Code Intelligence | Replaces the text flood with a structured index — the AI reads the codebase in the first second, saving context | [Link](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| Does what it builds actually run? | b9128 Reconstruction | Lands paper mathematics on CUDA, using minimal probes to ensure lossless data flow | [Link](https://github.com/linjuhon/b9128-reconstruction) |
+| Where did the artifact come from? | Video20 AI Workbench | Preserves prompt, model branch, fingerprint, source identity | [Link](https://github.com/linjuhon/video20-ai-workbench) |
+| Did what it claims actually happen? | TRI-100R / AI Collaboration Forensics | `PLANNED_NOT_EXECUTED` must not be silently promoted to done; advance on evidence | [TRI](https://github.com/linjuhon/tri-100r-reconstruction) / [Forensics](https://github.com/linjuhon/ai-collaboration-forensics) |
+| What goals and boundaries should it follow now? | Personal Context OS | Purpose, Criteria, Boundary, Current State are held by the human | [Link](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/) |
+| How should dozens of skills be remembered and invoked? | Codex Personal Skills | Routing is the lubricant between skills and AI; one call activates the right capability | [Link](https://github.com/linjuhon/codex-personal-skills) |
+| Can these principles become a product? | FunClip Local Editor | Principles like source identity converge into an end-user editing workbench (in planning) | [Link](https://github.com/linjuhon/funclip-local-editor) |
+
+## Project Details
+
 So I broke AI engineering down into questions that must each be verified independently:
 
-* **Is what it sees true? Does it get lost in a flood of text?** → [Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit): the problem with frantic grep is not slowness — it is the model drowning in masses of text, losing the process, and degrading answer quality. LCI replaces the text flood with a structured index — compiler evidence, structural analysis, and text fallback each in their own lane, letting the AI see precise symbols and causal relationships instead of thousands of lines of related text; a failed atomic rebuild never destroys the previous valid index.
-* **Does what it builds actually run?** → [b9128](https://github.com/linjuhon/b9128-reconstruction): taking the perfection of paper mathematics down to CUDA GPUs, integrating multiple features, executing, and verifying — CUDA, PPL, memory, throughput. What it really handles is the accuracy of an Oracle data pipeline: against the CUDA black box, using the smallest probes to locate jitter, isolate variables, and ensure every datum flows through the pipeline without loss.
-* **Where did the artifact it generated come from?** → [Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench): prompt, model branch, fingerprint, and source identity are preserved; current settings cannot retroactively rewrite historical output.
-* **Did what it claims to have done actually happen?** → [TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics): all the information left from my interaction with AI, with the important parts marked by me — `PLANNED_NOT_EXECUTED`, `HYPOTHESIS`, and `MENTIONED` must not be silently promoted to "done"; my own gates also stop me from over-claiming (151 cards held at paper qualification 0). This is not the detail of solving problems — it is what language models should learn next: advancing on evidence and keeping the whole architecture from collapsing.
-* **What goals, state, and boundaries should it follow now?** → [Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/): before AI executes, who holds Purpose, Criteria, Boundary, and Current State — and why Skills must not become their own source of truth.
-* **How should dozens of skills be remembered and invoked?** → [Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): skills are too many, too tangled, and hard for a human to remember — yet each one is an important capability. Routing is the lubricant between skills and AI: it structures each skill's relationships, invocation rules, and boundaries, activating the right capability with one call, so I do not need to memorize every invocation detail; when I really need it, the AI is the one that tells me how to solve the problem.
-* **Can these principles become a product real people use?** → [FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
+### 1. Is what it sees true? Does it get lost in a flood of text?
+
+[Local Code Intelligence](https://github.com/linjuhon/local-code-intelligence-toolkit): the problem with frantic grep is not slowness — it is the model drowning in masses of text, losing the process, and degrading answer quality. LCI replaces the text flood with a structured index — compiler evidence, structural analysis, and text fallback each in their own lane, letting the AI see precise symbols and causal relationships instead of thousands of lines of related text; a failed atomic rebuild never destroys the previous valid index.
+
+### 2. Does what it builds actually run?
+
+[b9128](https://github.com/linjuhon/b9128-reconstruction): taking the perfection of paper mathematics down to CUDA GPUs, integrating multiple features, executing, and verifying — CUDA, PPL, memory, throughput. What it really handles is the accuracy of an Oracle data pipeline: against the CUDA black box, using the smallest probes to locate jitter, isolate variables, and ensure every datum flows through the pipeline without loss.
+
+### 3. Where did the artifact it generated come from?
+
+[Video20 AI Workbench](https://github.com/linjuhon/video20-ai-workbench): prompt, model branch, fingerprint, and source identity are preserved; current settings cannot retroactively rewrite historical output.
+
+### 4. Did what it claims to have done actually happen?
+
+[TRI-100R](https://github.com/linjuhon/tri-100r-reconstruction) / [AI Collaboration Forensics](https://github.com/linjuhon/ai-collaboration-forensics): all the information left from my interaction with AI, with the important parts marked by me — `PLANNED_NOT_EXECUTED`, `HYPOTHESIS`, and `MENTIONED` must not be silently promoted to "done"; my own gates also stop me from over-claiming (151 cards held at paper qualification 0). This is not the detail of solving problems — it is what language models should learn next: advancing on evidence and keeping the whole architecture from collapsing.
+
+### 5. What goals, state, and boundaries should it follow now?
+
+[Personal Context OS](https://github.com/linjuhon/ai-engineering-journal/blob/main/articles/004-personal-context-os/): before AI executes, who holds Purpose, Criteria, Boundary, and Current State — and why Skills must not become their own source of truth.
+
+### 6. How should dozens of skills be remembered and invoked?
+
+[Codex Personal Skills](https://github.com/linjuhon/codex-personal-skills): skills are too many, too tangled, and hard for a human to remember — yet each one is an important capability. Routing is the lubricant between skills and AI: it structures each skill's relationships, invocation rules, and boundaries, activating the right capability with one call, so I do not need to memorize every invocation detail; when I really need it, the AI is the one that tells me how to solve the problem.
+
+### 7. Can these principles become a product real people use?
+
+[FunClip Local Editor](https://github.com/linjuhon/funclip-local-editor) (in planning): source identity, immutable reference, human review, rollback, and Data Oracle converging into an end-user editing workbench.
 
 ## Why I Record These Conversations
 
