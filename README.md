@@ -33,6 +33,7 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 | 問題 | 專案 | 一句話定位 | 連結 |
 |---|---|---|---|
 | 它看到的資訊是真的嗎？ | Local Code Intelligence | 以結構化索引取代文本洪水，AI 第一秒看懂程式庫、節省上下文 | [連結](https://github.com/linjuhon/local-code-intelligence-toolkit) |
+| 資料說缺 196 條，真的缺嗎？ | Media Gap Analysis | 以影片標題卡 OCR 實錘取代檔名字面匹配，100% 定位缺集 | [連結](https://github.com/linjuhon/media-gap-analysis) |
 | 它做的功能真的能跑嗎？ | b9128 Reconstruction | 把論文數學落地 CUDA，以最小探針確保資料管線流通無損 | [連結](https://github.com/linjuhon/b9128-reconstruction) |
 | artifact 從哪裡來？ | Video20 AI Workbench | 保留 prompt、model branch、fingerprint、source identity | [連結](https://github.com/linjuhon/video20-ai-workbench) |
 | 宣稱做過的事真的發生過嗎？ | TRI-100R / AI Collaboration Forensics | `PLANNED_NOT_EXECUTED` 不能偷偷升格成完成，以證據推進 | [TRI](https://github.com/linjuhon/tri-100r-reconstruction) / [Forensics](https://github.com/linjuhon/ai-collaboration-forensics) |
@@ -56,6 +57,19 @@ AI 很會寫 code、跑測試、產報告，但它可以把：
 - **對象是 AI agent**：以最少 token 取得精確的符號、呼叫與因果，取代 grep 文本洪水
 - **可查證的答案合約**：每個查詢回傳 execution status、result found、source、semantic level、confidence 與 provenance 分開陳列——程式沒 crash 不等於查到答案，text match 不等於結構關係
 - **實測規模**：6 種語言（C/C++/CUDA/Python/JS/TS）、9 個 MCP tools、36 個 golden benchmark scenarios（bounded fixtures，不宣稱任意 codebase 準確度）；atomic rebuild 失敗不會炸掉上一版有效 index
+
+### 1b. 資料說缺 196 條，真的缺嗎？—— Media Gap Analysis
+
+**解決的需求**：[Media Gap Analysis](https://github.com/linjuhon/media-gap-analysis)：資料庫掃描說「缺 196 條」，但檔名/標題字面匹配大量誤配（no118 被誤配到話774，正確是話40；同名標題在重播版間重複）。改用**影片標題卡 OCR 實錘**——直接讀畫面裡的標題文字與官方話數表比對，標題卡不會說謊。
+
+**實作與成果**：
+
+- **標題卡定位（實測，非假設）**：日文區在片頭 0-8s、後段在 ~82s——舊管線只抽 0/10/30/60/90s 全部錯過
+- **LCSS 字元數優先匹配**：容錯 OCR 錯字（ソ→ゾ），修正「母ちゃんのお宝を探すゾ」誤配話743（正確話812）
+- **防誤配三層**：相容帶過濾（0.40×no±50）+ 重播區排除 + 細掃 ±2s 行級驗證（避開切換殘影）
+- **LIS 序列推斷**：剔除離群值後雙側插值/單側外推，話數不倒轉
+- **誠實記錄失敗路徑**：波形方法（音量突降偵測）判死——音量恆定 -22dB，60 個樣本全垃圾，記錄不採用
+- **實測規模**：2270 檔 / 196 條缺集 / **100% 定稿，全數高信心，0 待查**；純標準庫零第三方依賴
 
 ### 2. 它做的功能真的能跑嗎？—— b9128 Reconstruction
 
